@@ -7,28 +7,32 @@
 <meta name="description" content="BSC链上USDT自动监控+激活 · 3档订阅 · AI自动跑策略">
 <style>
 :root {
-  /* 翡翠绿 + 暖橙黄 */
-  --emerald: #10B981;       /* 主色：翡翠绿 */
-  --emerald-dark: #047857;  /* 深翡翠 */
-  --emerald-light: #6EE7B7; /* 浅翡翠 */
-  --amber: #FBBF24;         /* 辅色：暖橙黄 */
-  --amber-dark: #D97706;    /* 深橙黄 */
-  --amber-light: #FDE68A;   /* 浅橙黄 */
-  --bg: #0A1410;            /* 主背景：深墨绿 */
-  --bg-soft: #0F1B17;       /* 卡片背景 */
-  --bg-card: #122420;       /* 区块背景 */
-  --border: rgba(16,185,129,0.2);  /* 翡翠边框 */
-  --border-amber: rgba(251,191,36,0.3);
-  --text: #ECFDF5;          /* 主文本：淡绿白 */
-  --dim: #86EFAC;           /* 副文本：浅翡翠 */
-  --shadow-emerald: 0 0 40px rgba(16,185,129,0.15);
-  --shadow-amber: 0 0 30px rgba(251,191,36,0.2);
+  /* 翡翠绿 + 暖橙黄 (深色背景上鲜明) */
+  --emerald: #10B981;
+  --emerald-dark: #047857;
+  --emerald-light: #6EE7B7;
+  --amber: #FBBF24;
+  --amber-dark: #D97706;
+  --amber-light: #FDE68A;
+  --bg: #0F1B17;
+  --bg-soft: #16261F;
+  --bg-card: #1A2E26;
+  --border: rgba(16,185,129,0.35);
+  --border-amber: rgba(251,191,36,0.5);
+  --text: #F0FDF4;
+  --dim: #A7F3D0;
+  --shadow-emerald: 0 8px 32px rgba(16,185,129,0.25);
+  --shadow-amber: 0 8px 32px rgba(251,191,36,0.25);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  background: linear-gradient(180deg, #0A1410 0%, #0F1B17 100%);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(16,185,129,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(251,191,36,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0F1B17 0%, #16261F 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.7;
@@ -38,7 +42,7 @@ body {
 /* ============ NAV ============ */
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(10,20,16,0.85);
+  background: rgba(15,27,23,0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 16px 32px;
@@ -62,6 +66,15 @@ nav {
   padding: 100px 32px 80px;
   text-align: center;
   max-width: 800px; margin: 0 auto;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 60%);
+  pointer-events: none;
 }
 .badge {
   display: inline-block; padding: 6px 16px;
@@ -72,12 +85,14 @@ nav {
   margin-bottom: 32px;
 }
 .hero h1 {
-  font-size: 64px; font-weight: 900;
+  font-size: 72px; font-weight: 900;
   background: linear-gradient(135deg, var(--emerald-light) 0%, var(--amber) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 16px;
   line-height: 1.1;
+  filter: drop-shadow(0 0 30px rgba(16,185,129,0.3));
+  position: relative;
 }
 .hero .subtitle {
   font-size: 20px; color: var(--dim); margin-bottom: 12px;
@@ -190,11 +205,15 @@ nav {
   font-weight: 700; margin-bottom: 8px;
 }
 .tier-price {
-  font-size: 48px; font-weight: 900; color: var(--text);
+  font-size: 56px; font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald-light), var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin: 8px 0 4px;
+  line-height: 1;
 }
-.tier-price .currency { font-size: 20px; color: var(--dim); vertical-align: top; margin-right: 4px; }
-.tier-price .unit { font-size: 14px; color: var(--dim); font-weight: 400; }
+.tier-price .currency { font-size: 24px; color: var(--dim); vertical-align: top; margin-right: 4px; -webkit-text-fill-color: var(--dim); }
+.tier-price .unit { font-size: 14px; color: var(--dim); font-weight: 400; -webkit-text-fill-color: var(--dim); }
 .tier-amount {
   display: inline-block;
   background: rgba(251,191,36,0.1);
