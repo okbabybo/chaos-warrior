@@ -51,12 +51,22 @@ async def cmd_start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         save_json(DATA_FILE, users)
     
     await update.message.reply_text(
-        f"🥷 你好 {user.first_name}\n\n"
-        f"我是 **混沌武士 Paperclip AI**，自动监控 BSC 链上 USDT 充值。\n\n"
-        f"📬 **下一步**：用 /wallet 绑定你的充值地址\n"
-        f"💰 充值后我会自动激活并推送消息\n"
-        f"❓ 任何时候 /help 查看说明\n\n"
-        f"充值地址：\n`{DEPOSIT_ADDR}`",
+        f"🥷 你好 {user.first_name}，我是混沌武士\n\n"
+        f"**3 步开始体验 AI 自动交易机器人**：\n\n"
+        f"**1️⃣ 绑定地址**\n"
+        f"`/wallet 0x你的BSC地址`\n\n"
+        f"**2️⃣ 充值 USDT**\n"
+        f"向下面地址发送任意金额 USDT（最低 $9）：\n"
+        f"`{DEPOSIT_ADDR}`\n"
+        f"网络：BSC (BEP-20)\n\n"
+        f"**3️⃣ 自动激活**\n"
+        f"15秒内 Telegram 推送，AI 自动跑策略\n\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"📊 档位：\n"
+        f"  · $9 - $50 体验档\n"
+        f"  · $51 - $500 主力档\n"
+        f"  · $501+ 定制档\n\n"
+        f"❓ 详情 /help  💬 客服 /cs",
         parse_mode="Markdown"
     )
 
