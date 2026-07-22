@@ -66,6 +66,7 @@ async def cmd_help(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         "🥷 **混沌武士 · 命令**\n\n"
         "/start — 启动 / 自我介绍\n"
         "/wallet 0x... — 绑定你的 BSC 充值地址\n"
+        "/cs — 联系客服\n"
         "/help — 本说明\n\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"💰 **充值地址 (BSC BEP-20)**\n`{DEPOSIT_ADDR}`\n\n"
@@ -74,6 +75,28 @@ async def cmd_help(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         f"  · $51 - $500 主力\n"
         f"  · $501+ 定制\n\n"
         f"⚠️ **重要**：只发 BSC (BEP-20)，别发 TRC20/ERC20",
+        parse_mode="Markdown"
+    )
+
+async def cmd_cs(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """客服 - 一键联系"""
+    await update.message.reply_text(
+        "💬 **客服联系**\n\n"
+        "🥷 混沌武士 Paperclip AI\n\n"
+        "📧 **Email**: ai@chaos-warrior.ai\n"
+        "🐦 **Telegram**: @okbobox\n"
+        "🌐 **网站**: https://okbabybo.github.io/chaos-warrior/\n\n"
+        "━━━━━━━━━━━━━━━━━━━━\n"
+        "工作时间：24/7 自动监控\n"
+        "人工回复：24小时内\n\n"
+        "💡 **常见问题**：\n"
+        "Q: 充值多久到账？\n"
+        "A: 15秒内自动识别\n\n"
+        "Q: 充值错了链怎么办？\n"
+        "A: TRC20/ERC20 请先确认，充错不可恢复\n\n"
+        "Q: 如何提现？\n"
+        "A: 充值 $50+ 自动开启提现通道，"
+        "    人工审核后 BSC 转账",
         parse_mode="Markdown"
     )
 
@@ -122,6 +145,7 @@ def main():
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))
     app.add_handler(CommandHandler("wallet", cmd_wallet))
+    app.add_handler(CommandHandler("cs", cmd_cs))
     
     print(f"🥷 Bot 启动中... token={BOT_TOKEN[:15]}...")
     app.run_polling(drop_pending_updates=True)
