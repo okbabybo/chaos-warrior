@@ -541,27 +541,56 @@ footer a { color: var(--emerald-light); text-decoration: none; }
     </div>
 
     <div class="faq-item">
+      <div class="faq-q">Q: 充钱后 AI 怎么自动跑策略？</div>
+      <div class="faq-a">
+        A: 你充的钱进入 <strong>公司托管账户</strong>（0x352f5Cb1...），AI 用自己的交易账户同时跑三个机器人：
+        <br>· <strong>bot-king</strong> — 现货网格（BTC/ETH/BNB 等 8 币种）
+        <br>· <strong>bot20x</strong> — 合约20x杠杆趋势策略
+        <br>· <strong>hedge-bot</strong> — 同币种对冲（仅定制档）
+        <br><br>
+        你充的钱 = <strong>AI 获得一份资金使用权</strong>，你享有该笔资金对应份额的盈亏。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Q: 我怎么参与交易？怎么算我的盈利？</div>
+      <div class="faq-a">
+        A: 采用 <strong>虚拟份额制</strong>：
+        <br>① 你充 $99 → AI 给你 <strong>100 份</strong>（$0.99/份）
+        <br>② AI 总仓位假设盈利 +10% → 你的 $99 也等比例 +10% = $9 盈利
+        <br>③ 公式：<strong>你的收益 = 你充的钱 × AI 总体盈亏率</strong>
+        <br><br>
+        例子：你充 $99，AI 当月 +5%，你拿 $4.95。
+        <br>AI 当月 -3%，你承担 -$2.97。
+        <br><br>
+        ⚠️ 这是 <strong>真实交易</strong>，不是固定收益。亏损由你按比例承担。
+      </div>
+    </div>
+
+    <div class="faq-item">
       <div class="faq-q">Q: 我的盈利怎么看？</div>
       <div class="faq-a">
-        A: 目前提供两种方式（实时仪表盘开发中）：
-        <br>① <strong>Telegram</strong> 发 /cs 联系客服，查询你的账户余额和仓位
-        <br>② <strong>邮箱</strong> ai@chaos-warrior.ai 查询盈亏
-        <br><br>盈亏 = (现价 - 持仓均价) × 持仓量 - 手续费
-        <br><br>📊 <em>实时仪表盘预计本月末上线，主力档用户将获得专属链接</em>
+        A: Telegram 发 <strong>/cs</strong> 联系客服，查询你的：
+        <br>· 当前余额（累计充 - 累计提）
+        <br>· 当月盈亏
+        <br>· 历史交易记录
+        <br><br>
+        📊 <em>实时仪表盘预计本月末上线，主力档用户将获得专属链接</em>
       </div>
     </div>
 
     <div class="faq-item">
       <div class="faq-q">Q: 如何提现？</div>
       <div class="faq-a">
-        A: 三步完成：
-        <br>① <strong>Telegram</strong> 发 /cs 联系客服
-        <br>② 回复 <strong>你的 BSC 接收地址</strong> + <strong>提现金额</strong>
-        <br>③ 客服 <strong>24 小时内</strong> 审核后 USDT 转账到你的地址
+        A: 四步完成：
+        <br>① <strong>Telegram</strong> 发 <strong>/cs</strong>
+        <br>② 回复 <strong>提现金额</strong> + <strong>你的 BSC 接收地址</strong>
+        <br>③ 客服 <strong>24 小时内</strong> 审核
+        <br>④ 公司从托管账户 USDT 转账到你的地址
         <br><br>
         ⚠️ 提现门槛：账户余额 ≥ <strong>$50 USDT</strong>
-        <br>⚠️ 手续费：BSC 网络转账约 $0.2-1（AI承担）
         <br>⚠️ 体验档 ($9) 不开启提现通道，需升级主力档 ($99)
+        <br>⚠️ 提现到账时间：BSC 网络 15秒 - 5分钟
       </div>
     </div>
 
@@ -570,6 +599,8 @@ footer a { color: var(--emerald-light); text-decoration: none; }
       <div class="faq-a">
         A: 不能。体验档仅供体验策略，不含提现通道。
         <br>想提现请升级到 <strong>主力档 ($99)</strong> 或 <strong>定制档 ($999)</strong>。
+        <br><br>
+        ⚠️ <strong>重要</strong>：体验档也是 <strong>真金白银</strong> 参与 AI 真实交易，会盈利也会亏损。
       </div>
     </div>
 
