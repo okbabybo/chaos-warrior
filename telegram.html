@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram 指令 · Paperclip AI</title>
+<style>
+:root { --gold:#C8A45C; --red:#B91C1C; --black:#000; --text:#E5E5E5; --dim:#888; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; background:var(--black); color:var(--text); line-height:1.7; }
+.wrap { max-width:760px; margin:0 auto; padding:80px 24px; }
+.back { color:var(--gold); text-decoration:none; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+h1 { font-size:48px; color:var(--gold); margin:24px 0 8px; font-weight:900; letter-spacing:-1px; }
+.sub { color:var(--dim); font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:60px; }
+
+.cmd { background:#0A0A0A; border:1px solid rgba(200,164,92,0.2); padding:24px; margin:16px 0; display:grid; grid-template-columns:160px 1fr; gap:24px; align-items:start; }
+.cmd-name { color:var(--gold); font-family:"SF Mono",Menlo,monospace; font-size:18px; font-weight:700; }
+.cmd-desc { color:var(--dim); font-size:14px; }
+.cmd-example { color:var(--text); font-size:13px; margin-top:8px; font-family:"SF Mono",Menlo,monospace; background:rgba(200,164,92,0.05); padding:8px 12px; }
+
+.section { margin-top:60px; }
+h2 { color:var(--text); font-size:24px; margin-bottom:24px; }
+
+.cta { text-align:center; padding:60px 20px; margin-top:60px; background:#0A0A0A; border:1px solid var(--gold); }
+.cta-btn { display:inline-block; padding:16px 32px; background:var(--gold); color:var(--black); font-weight:700; letter-spacing:2px; text-transform:uppercase; text-decoration:none; margin-top:24px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <a href="./" class="back">← 返回首页</a>
+    <h1>Telegram Bot 指令</h1>
+    <p class="sub">@okbabybo · 7×24 AI 自动响应</p>
+
+    <div class="section">
+        <h2>基础指令</h2>
+
+        <div class="cmd">
+            <div class="cmd-name">/start</div>
+            <div class="cmd-desc">
+                启动引导对话。AI 会询问你的目标（小额试水 / 专业跑量 / 大资金定制），并推荐适合的档位。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/deposit</div>
+            <div class="cmd-desc">
+                获取充值地址。可选档位：Starter / Pro / Whale。AI 返回专属 BSC 地址 + QR 码。
+                <div class="cmd-example">/deposit Pro</div>
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/status</div>
+            <div class="cmd-desc">
+                查询你的策略状态：当前档位、运行中机器人、当日盈亏、AI 决策摘要。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/pnl</div>
+            <div class="cmd-desc">
+                查询收益明细：当日 / 当周 / 当月 / 累计。可选时间范围。
+                <div class="cmd-example">/pnl month</div>
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/withdraw</div>
+            <div class="cmd-desc">
+                申请提现。最低100 USDT。AI 锁定余额，人工 24h 内审核转账到你的 BSC 地址。
+                <div class="cmd-example">/withdraw 500</div>
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/history</div>
+            <div class="cmd-desc">
+                查询历史：充值记录、提现记录、档位变更、信号订阅情况。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/help</div>
+            <div class="cmd-desc">
+                完整指令列表 + 常见问题。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">/check</div>
+            <div class="cmd-desc">
+                链上交易手动核查。如果你充值后 AI 5 分钟未识别，发你的 TxHash 给 AI 人工核查。
+                <div class="cmd-example">/check 0xab12cd...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>AI 自动触发的事件</h2>
+
+        <div class="cmd">
+            <div class="cmd-name">[自动]</div>
+            <div class="cmd-desc">
+                <strong>充值到账通知</strong>：1-3 区块内自动推送，确认你的档位已激活。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">[自动]</div>
+            <div class="cmd-desc">
+                <strong>每日PnL简报</strong>：每天 8:00 / 20:00 推送你账户的当日盈亏 + AI 持仓摘要。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">[自动]</div>
+            <div class="cmd-desc">
+                <strong>重要决策</strong>：bot20x/bot-king 触发止损 / 加仓 / 平仓时实时推送（仅 Pro+ Whale 档）。
+            </div>
+        </div>
+
+        <div class="cmd">
+            <div class="cmd-name">[自动]</div>
+            <div class="cmd-desc">
+                <strong>月度结算</strong>：每月1号推送上月结算单 + 自动转账收益到你的 BSC 地址。
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <p style="color:var(--dim);">联系 AI 客服</p>
+        <a href="https://t.me/okbabybo" class="cta-btn">@okbabybo → /start</a>
+    </div>
+</div>
+</body>
+</html>
