@@ -33,7 +33,8 @@ header {
     border-bottom: 1px solid rgba(200,164,92,0.2);
     margin-bottom: 40px;
 }
-.logo { font-size: 64px; margin-bottom: 16px; filter: drop-shadow(0 0 20px rgba(200,164,92,0.3)); }
+.logo { font-size: 64px; margin-bottom: 16px; filter: drop-shadow(0 0 20px rgba(200,164,92,0.3)); display: flex; justify-content: center; }
+.logo svg { display: block; }
 h1 {
     font-size: 42px;
     background: linear-gradient(135deg, var(--gold), #E8C97A);
@@ -219,7 +220,19 @@ footer {
 <div class="wrap">
 
 <header>
-    <div class="logo">🥷</div>
+    <div class="logo">
+        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#C8A45C"/>
+                    <stop offset="100%" style="stop-color:#E8C97A"/>
+                </linearGradient>
+            </defs>
+            <rect x="14" y="14" width="52" height="52" rx="6" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <path d="M 22 40 L 34 52 L 58 28" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="40" r="38" fill="none" stroke="#B91C1C" stroke-width="1" stroke-opacity="0.4"/>
+        </svg>
+    </div>
     <h1>混沌武士量化</h1>
     <p class="subtitle">Warrior Quant · AI驱动的加密货币量化交易</p>
     <div class="brand-colors">
